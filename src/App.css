@@ -195,3 +195,7 @@
   transform: none !important;
   margin: 0; /* reset */
 }
+
+.swiper-button-next, .swiper-button-prev{
+  margin-top: 0!important;
+}

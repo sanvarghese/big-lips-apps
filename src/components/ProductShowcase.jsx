@@ -3,7 +3,7 @@ import React from 'react';
 const ProductShowcase = () => {
   const [currentSlide, setCurrentSlide] = React.useState(0);
   const [swiper, setSwiper] = React.useState(null);
-  
+
   React.useEffect(() => {
     // Load Swiper CSS
     const swiperCSS = document.createElement('link');
@@ -107,22 +107,24 @@ const ProductShowcase = () => {
     <section className="py-10 px-4 sm:px-6 md:px-16 bg-gray-50">
       <div className="mx-auto max-w-7xl">
         <div className="flex justify-between items-center mb-8">
-          <h2 className="font-extrabold text-orange-600 text-xl sm:text-2xl trending-2">
+          <h2 className="font-extrabold text-orange-600 text-xl sm:text-2xl trending-2 ">
             BEST IN PLUMP
           </h2>
+          <div className="swiper-button-next modern-arrow modern-arrow-next"></div>
         </div>
 
         {/* Swiper Container */}
         <div className="relative">
+
           <div className="swiper product-swiper">
             <div className="swiper-wrapper">
               {products.map((product, index) => (
                 <div key={index} className="swiper-slide">
                   <div className="rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
                     <div className="border border-orange-300 rounded flex justify-center items-center bg-gradient-to-br from-orange-50 to-pink-50">
-                      <img 
-                        src={product.image} 
-                        alt={product.title} 
+                      <img
+                        src={product.image}
+                        alt={product.title}
                         className="object-cover rounded-lg h-90 w-full"
                         onError={(e) => {
                           e.target.src = '';
@@ -136,8 +138,8 @@ const ProductShowcase = () => {
                       {product.colors && (
                         <div className="flex space-x-2">
                           {product.colors.map((color, colorIndex) => (
-                            <span 
-                              key={colorIndex} 
+                            <span
+                              key={colorIndex}
                               className="w-5 h-5 rounded-full border-2 border-gray-300 shadow-sm hover:scale-110 transition-transform cursor-pointer"
                               style={{ backgroundColor: color }}
                               title={`Color option ${colorIndex + 1}`}
@@ -150,25 +152,25 @@ const ProductShowcase = () => {
                 </div>
               ))}
             </div>
-            
+
             {/* Modern Navigation arrows */}
-            {/* <div className="swiper-button-next modern-arrow modern-arrow-next"></div>
-            <div className="swiper-button-prev modern-arrow modern-arrow-prev"></div> */}
+            {/* <div className="swiper-button-prev modern-arrow modern-arrow-prev"></div> */}
           </div>
         </div>
 
         {/* Custom Modern Styles for Swiper */}
         <style jsx>{`
           .modern-arrow {
-            background: linear-gradient(135deg, #e00000ff 0%, #0073e7ff 100%);
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
+            // background: linear-gradient(135deg, #e00000ff 0%, #0073e7ff 100%);
+            background:none;
+            border: 1px solid #e00000a5;
+            border-radius: 50px;
             width: 48px !important;
             height: 48px !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+            // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             backdrop-filter: blur(8px);
-            color: #374151 !important;
+            color: #e00000ff !important;
           }
           
           .modern-arrow::after {
